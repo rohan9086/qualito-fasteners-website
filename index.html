@@ -380,6 +380,59 @@ footer a:hover{color:#fff}
   .foot-grid{grid-template-columns:1fr}
   .stat b{font-size:23px}
 }
+
+/* mobile breathing room — edges cut-to-cut fix */
+@media(max-width:860px){
+  html,body{overflow-x:clip}
+  .wrap{padding-left:20px;padding-right:20px}
+  img,svg,video{max-width:100%}
+  .topbar .wrap{padding-left:14px;padding-right:14px}
+  .hero-grid{padding:52px 0 50px;gap:6px}
+  .hero-word{font-size:14.5vw;top:16px;letter-spacing:0}
+  .hero h1{font-size:46px}
+  .hero p.lead{font-size:15.5px;max-width:38ch}
+  .hero-meta span{font-size:11.5px;padding:7px 12px}
+  .bolt-scene{margin-top:10px;padding:0 6px}
+  .bolt-wrap{width:min(268px,68vw)}
+  .ring{width:230px;height:230px}
+  .part-label{max-width:40vw}
+  .part-label b{font-size:13px}
+  .part-label span{font-size:10.5px;line-height:1.35;display:block}
+  .part-label.pl-head{right:1%;top:10%}
+  .part-label.pl-nut{right:1%;top:43%}
+  .part-label.pl-washer{left:1%;top:58%}
+  .hero-stage-label{font-size:15px}
+  .marquee-track span{padding:0 18px;font-size:13px;gap:36px}
+  .stats-grid{padding:26px 2px}
+  .stat{padding:15px 6px}
+  .stat b{font-size:21px}
+  .stat span{font-size:12.5px}
+  .sec{padding:50px 0}
+  .sec-head{margin-bottom:28px}
+  .sec-head h2{font-size:25px}
+  .prod-grid{gap:18px}
+  .prod .ph{height:180px}
+  .prod .body{padding:19px 18px 21px}
+  .why-grid{gap:12px}
+  .why{padding:18px 15px}
+  .apps-strip{padding:28px 0}
+  .apps-strip .wrap{justify-content:center;text-align:center;gap:14px}
+  .apps-chips{justify-content:center}
+  .apps-chips span{font-size:13px;padding:8px 14px}
+  .gal-grid{gap:16px}
+  .gal img{height:215px}
+  .contact-grid{gap:34px}
+  .quote{padding:23px 19px;border-radius:16px}
+  .c-row{gap:13px}
+  footer .wrap{padding-left:20px;padding-right:20px}
+  .foot-bottom{justify-content:center;text-align:center}
+}
+@media(max-width:400px){
+  .wrap{padding-left:17px;padding-right:17px}
+  .hero h1{font-size:41px}
+  .bolt-wrap{width:min(248px,66vw)}
+  .part-label{max-width:38vw;padding:7px 10px}
+}
 </style>
 </head>
 <body>
