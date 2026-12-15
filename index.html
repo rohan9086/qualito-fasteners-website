@@ -62,50 +62,27 @@ header.scrolled{box-shadow:0 8px 30px rgba(11,42,91,.10)}
 .nav-phone{font-weight:700;color:var(--navy);font-size:15px;white-space:nowrap}
 .menu-btn{display:none;background:none;border:0;font-size:26px;color:var(--navy);cursor:pointer}
 
-/* hero — dramatic product showcase */
-.hero{position:relative;background:radial-gradient(1100px 560px at 78% 30%,#173a75 0%,#0a2149 46%,#050f24 100%);color:#fff;overflow:hidden}
-.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(900px 600px at 70% 40%,#000 30%,transparent 78%);-webkit-mask-image:radial-gradient(900px 600px at 70% 40%,#000 30%,transparent 78%)}
-.hero-glow{position:absolute;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(164,19,140,.34),transparent 65%);top:-140px;right:-60px;filter:blur(10px);pointer-events:none}
-.hero-word{position:absolute;top:26px;left:0;right:0;text-align:center;font-family:'Archivo';font-weight:800;font-size:clamp(64px,11.5vw,168px);letter-spacing:.02em;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.13);white-space:nowrap;pointer-events:none;user-select:none}
-.hero-grid{position:relative;display:grid;grid-template-columns:1.02fr .98fr;gap:40px;align-items:center;padding:96px 0 84px}
+/* hero — low text, high impact, product as-is */
+.hero{position:relative;min-height:calc(100vh - 118px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#050f24}
+.hero-bg{position:absolute;inset:-6% 0;background:url('img/creative-bg.jpg') center 38%/cover no-repeat;will-change:transform}
+.hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(5,15,36,.82) 0%,rgba(5,15,36,.45) 46%,rgba(5,15,36,.05) 78%),linear-gradient(0deg,rgba(5,15,36,.88) 0%,transparent 46%)}
+.hero-inner{position:relative;z-index:2;width:100%;padding:120px 0 64px}
 .hero .eyebrow{color:#f0b6e8}
-.hero h1{font-size:clamp(36px,4.8vw,58px);font-weight:800;color:#fff;margin:16px 0 18px;text-transform:uppercase}
-.hero h1 .hl{background:linear-gradient(92deg,#ff5fd2,#a4138c 55%,#7d1d7e);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p.lead{font-size:17.5px;color:#c4d3ea;max-width:52ch}
+.hero h1{font-size:clamp(52px,8.2vw,118px);font-weight:800;line-height:.98;letter-spacing:-.01em;text-transform:uppercase;margin:16px 0 18px}
+.hero h1 .hl{color:#ff5fd2}
+.hero p.lead{font-size:18px;color:#dbe7f7;max-width:46ch}
 .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
-.hero .btn-line{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
-.hero .btn-line:hover{border-color:#fff;background:rgba(255,255,255,.08)}
-.hero-points{display:flex;gap:26px;flex-wrap:wrap;margin-top:36px;padding-top:24px;border-top:1px solid rgba(255,255,255,.16)}
-.hero-points div{font-size:13.5px;color:#9db4d6}
-.hero-points b{display:block;font-family:'Archivo';font-size:16px;color:#fff}
-.hero-stage{position:relative;perspective:1100px}
-.hero-product{position:relative;transform-style:preserve-3d;transition:transform .35s ease-out;will-change:transform}
-.hero-product img{width:100%;height:560px;object-fit:cover;object-position:center 42%;border-radius:24px;-webkit-mask-image:radial-gradient(120% 105% at 50% 45%,#000 62%,transparent 98%);mask-image:radial-gradient(120% 105% at 50% 45%,#000 62%,transparent 98%);animation:floaty 6s ease-in-out infinite}
-@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
-.hero-shadow{width:62%;height:34px;margin:-16px auto 0;background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 70%);filter:blur(6px);animation:shadowpulse 6s ease-in-out infinite}
-@keyframes shadowpulse{0%,100%{transform:scaleX(1);opacity:.9}50%{transform:scaleX(.86);opacity:.6}}
-.chip{position:absolute;z-index:3;background:rgba(10,28,58,.72);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);color:#fff;border-radius:14px;padding:11px 16px;box-shadow:0 16px 36px rgba(0,0,0,.35);animation:floaty 5.4s ease-in-out infinite}
-.chip b{display:block;font-family:'Archivo';font-size:16px;line-height:1.2}
-.chip span{font-size:11.5px;color:#a9c0e2;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
-.chip.c1{top:7%;left:-4%;animation-delay:.4s}
-.chip.c2{top:16%;right:-2%;animation-delay:1.3s}
-.chip.c3{bottom:19%;left:-6%;animation-delay:2.1s}
-.chip.c4{bottom:8%;right:0;animation-delay:.9s}
-.chip .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2ee06f;margin-right:7px;box-shadow:0 0 0 0 rgba(46,224,111,.6);animation:dotpulse 1.8s ease-out infinite}
-@keyframes dotpulse{to{box-shadow:0 0 0 9px rgba(46,224,111,0)}}
-.spin-badge{position:absolute;z-index:3;top:-6px;right:6%;width:118px;height:118px;animation:spin 16s linear infinite}
-.spin-badge text{font-family:'Archivo';font-size:10.5px;font-weight:700;letter-spacing:.24em;fill:#d9e6fa}
-.spin-badge .core{fill:rgba(164,19,140,.9)}
-@keyframes spin{to{transform:rotate(360deg)}}
-
-/* scroll-driven nut animation */
-.bolt-svg{width:100%;max-width:430px;height:auto;display:block;margin:0 auto;filter:drop-shadow(0 34px 44px rgba(0,0,0,.5))}
-#nutGroup{will-change:transform}
-.hero-hint{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);white-space:nowrap;font-size:11.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#8fa9cf}
-@media(max-width:860px){.bolt-svg{max-width:300px}}
-.hero-scroll{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);color:#8fa9cf;font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:6px}
-.hero-scroll:after{content:"";width:1.5px;height:34px;background:linear-gradient(180deg,#f0b6e8,transparent);animation:drip 1.9s ease-in-out infinite}
-@keyframes drip{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.hero .btn-line{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.hero .btn-line:hover{border-color:#fff;background:rgba(255,255,255,.1)}
+.hero-meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.hero-meta span{border:1px solid rgba(255,255,255,.32);background:rgba(5,15,36,.45);backdrop-filter:blur(6px);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600;letter-spacing:.04em}
+@keyframes heroUp{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+.hero-inner>*{animation:heroUp .9s cubic-bezier(.22,.9,.28,1) both}
+.hero-inner>*:nth-child(2){animation-delay:.1s}
+.hero-inner>*:nth-child(3){animation-delay:.22s}
+.hero-inner>*:nth-child(4){animation-delay:.34s}
+.hero-inner>*:nth-child(5){animation-delay:.46s}
+@media(prefers-reduced-motion:reduce){.hero-inner>*{animation:none}}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
 /* marquee */
 .marquee{background:var(--navy);color:#fff;overflow:hidden;padding:15px 0}
@@ -292,25 +269,17 @@ footer a:hover{color:#fff}
   .nav-links.open{display:flex}
   .nav-links a{padding:15px 2px;border-bottom:1px solid var(--soft);font-size:16px;font-weight:600;color:var(--navy)}
   .nav-links a:last-child{border-bottom:0}
-  .hero-grid,.about-grid,.faq-grid,.contact-grid{grid-template-columns:1fr;gap:36px}
-  .hero-grid{padding:64px 0 56px}
-  .hero-word{font-size:19vw;top:14px}
-  .hero h1{font-size:32px;margin:14px 0 14px}
+  .about-grid,.faq-grid,.contact-grid{grid-template-columns:1fr;gap:36px}
+  .hero{min-height:calc(100svh - 104px)}
+  .hero-bg{background-position:center 30%}
+  .hero:before{background:linear-gradient(0deg,rgba(5,15,36,.92) 0%,rgba(5,15,36,.35) 52%,rgba(5,15,36,.12) 100%)}
+  .hero-inner{padding:90px 0 44px}
+  .hero h1{font-size:54px;margin:12px 0 14px}
   .hero p.lead{font-size:16px}
   .hero-ctas{margin-top:24px;gap:10px}
   .hero-ctas .btn{flex:1 1 100%;justify-content:center;padding:15px 20px;font-size:15.5px}
-  .hero-points{gap:14px 20px;margin-top:26px;padding-top:20px}
-  .hero-points div{flex:1 1 40%}
-  .hero-product img{height:340px}
-  .chip{padding:8px 12px;border-radius:11px}
-  .chip b{font-size:13.5px}
-  .chip span{font-size:10px}
-  .chip.c1{left:0;top:4%}
-  .chip.c2{right:0;top:12%}
-  .chip.c3{left:0;bottom:16%}
-  .chip.c4{right:0;bottom:5%}
-  .spin-badge{width:88px;height:88px;top:-18px;right:2%}
-  .hero-scroll{display:none}
+  .hero-meta{gap:8px;margin-top:24px}
+  .hero-meta span{font-size:12px;padding:7px 13px}
   .marquee{padding:12px 0}
   .stats-grid{grid-template-columns:repeat(2,1fr);gap:0;padding:30px 0}
   .stat{padding:16px 8px}
@@ -369,7 +338,6 @@ footer a:hover{color:#fff}
   .why p{font-size:13px}
   .why .num{width:30px;height:30px;font-size:12.5px;margin-bottom:12px}
   .foot-grid{grid-template-columns:1fr}
-  .hero h1{font-size:30px}
   .stat b{font-size:23px}
 }
 </style>
@@ -416,84 +384,19 @@ footer a:hover{color:#fff}
 
   <!-- HERO -->
   <section class="hero" id="heroSec">
-    <div class="hero-glow"></div>
-    <div class="hero-word" aria-hidden="true">ANTI-THEFT</div>
-    <div class="wrap hero-grid">
-      <div>
-        <span class="eyebrow">Anti-Theft Fastener Specialists · Since 2022</span>
-        <h1>Stronger Than It Looks. <span class="hl">Impossible To Steal.</span></h1>
-        <p class="lead">India's real manufacturer of stainless steel anti-theft bolts &amp; nuts for solar projects. The mushroom head gives no grip to ordinary tools — your panels stay exactly where you installed them.</p>
-        <div class="hero-ctas">
-          <a class="btn btn-wa" href="https://wa.me/919974415230?text=Hello%20Qualito%20Fasteners%2C%20I%20want%20a%20bulk%20quote%20for%20anti-theft%20fasteners." target="_blank" rel="noopener">💬 WhatsApp for Bulk Quote</a>
-          <a class="btn btn-line" href="#products">View Products ↓</a>
-        </div>
-        <div class="hero-points">
-          <div><b>Real Manufacturer</b>Own production, Wadhwan GIDC</div>
-          <div><b>OEM · Govt · EPC</b>Solar projects across India</div>
-          <div><b>Same-Day Dispatch</b>From ready stock</div>
-        </div>
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="wrap hero-inner">
+      <span class="eyebrow">Qualito Fasteners · Anti-Theft Specialists</span>
+      <h1>Impossible<br><span class="hl">To Steal.</span></h1>
+      <p class="lead">Stainless steel anti-theft nut-bolt sets for solar projects. Real manufacturer, Wadhwan GIDC.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-wa" href="https://wa.me/919974415230?text=Hello%20Qualito%20Fasteners%2C%20I%20want%20a%20bulk%20quote%20for%20anti-theft%20fasteners." target="_blank" rel="noopener">💬 WhatsApp for Bulk Quote</a>
+        <a class="btn btn-line" href="#products">View Products ↓</a>
       </div>
-      <div class="hero-stage" id="heroStage">
-        <svg class="spin-badge" viewBox="0 0 120 120" aria-hidden="true">
-          <defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
-          <circle class="core" cx="60" cy="60" r="27"/>
-          <text x="60" y="66" text-anchor="middle" style="fill:#fff;font-size:15px;letter-spacing:0">🔩</text>
-          <text><textPath href="#circ">REAL MANUFACTURER • WADHWAN • SINCE 2022 • </textPath></text>
-        </svg>
-        <div class="hero-product" id="heroProduct">
-          <svg class="bolt-svg" viewBox="0 0 400 580" role="img" aria-label="Anti-theft bolt with rotating shear nut">
-            <defs>
-              <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stop-color="#5b6672"/><stop offset=".22" stop-color="#c9d2dc"/>
-                <stop offset=".45" stop-color="#f2f5f8"/><stop offset=".68" stop-color="#9aa7b4"/>
-                <stop offset="1" stop-color="#4c565f"/>
-              </linearGradient>
-              <linearGradient id="steelDark" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stop-color="#454f59"/><stop offset=".3" stop-color="#aeb9c4"/>
-                <stop offset=".55" stop-color="#e6ecf1"/><stop offset="1" stop-color="#3c454e"/>
-              </linearGradient>
-              <pattern id="threads" width="64" height="15" patternUnits="userSpaceOnUse" patternTransform="rotate(-7)">
-                <rect width="64" height="15" fill="url(#steel)"/>
-                <rect y="10" width="64" height="5" fill="rgba(20,28,38,.55)"/>
-                <rect y="8.6" width="64" height="1.6" fill="rgba(255,255,255,.75)"/>
-              </pattern>
-              <radialGradient id="floorGlow" cx=".5" cy=".5" r=".5">
-                <stop offset="0" stop-color="rgba(164,19,140,.4)"/><stop offset="1" stop-color="rgba(164,19,140,0)"/>
-              </radialGradient>
-            </defs>
-            <ellipse cx="200" cy="545" rx="165" ry="26" fill="url(#floorGlow)"/>
-            <!-- shaft -->
-            <rect x="168" y="150" width="64" height="372" rx="7" fill="url(#threads)"/>
-            <rect x="168" y="150" width="64" height="372" rx="7" fill="none" stroke="rgba(0,0,0,.35)"/>
-            <rect x="180" y="150" width="9" height="372" fill="rgba(255,255,255,.35)"/>
-            <!-- serrated flange under head -->
-            <ellipse cx="200" cy="152" rx="86" ry="17" fill="url(#steelDark)"/>
-            <!-- mushroom head -->
-            <path d="M104 148 C104 84 146 44 200 44 C254 44 296 84 296 148 C296 158 252 166 200 166 C148 166 104 158 104 148 Z" fill="url(#steel)"/>
-            <ellipse cx="162" cy="86" rx="46" ry="24" fill="rgba(255,255,255,.5)" transform="rotate(-18 162 86)"/>
-            <path d="M104 148 C148 160 252 160 296 148" fill="none" stroke="rgba(30,40,52,.45)" stroke-width="3"/>
-            <!-- washer + nut (scroll animated) -->
-            <g id="nutGroup">
-              <ellipse cx="200" cy="52" rx="82" ry="15" fill="url(#steelDark)"/>
-              <g id="nutSpin">
-                <polygon points="128,6 160,-20 240,-20 272,6 272,42 240,68 160,68 128,42" fill="url(#steel)" stroke="rgba(20,28,38,.5)" stroke-width="2"/>
-                <polygon points="160,-20 240,-20 272,6 128,6" fill="rgba(255,255,255,.28)"/>
-                <ellipse cx="200" cy="24" rx="37" ry="21" fill="#2c353e"/>
-                <ellipse cx="200" cy="24" rx="37" ry="21" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2"/>
-                <path d="M168 16 Q200 26 232 16 M168 26 Q200 36 232 26" stroke="rgba(255,255,255,.4)" stroke-width="2.4" fill="none"/>
-              </g>
-            </g>
-          </svg>
-        </div>
-        <div class="hero-hint">Scroll karo — nut ghumega ↓</div>
-        <div class="hero-shadow"></div>
-        <div class="chip c1"><span>Mushroom Head</span><b>No-Grip Security</b></div>
-        <div class="chip c2"><span>Grades</span><b>SS 202 · 304 · 316</b></div>
-        <div class="chip c3"><span>Sizes</span><b>M6 — M12</b></div>
-        <div class="chip c4"><span><i class="dot"></i>Ready Stock</span><b>9,00,000+ Pieces</b></div>
+      <div class="hero-meta">
+        <span>SS 202 · 304 · 316</span><span>M6 – M12</span><span>9,00,000+ Ready Stock</span><span>Same-Day Dispatch</span>
       </div>
     </div>
-    <div class="hero-scroll">Scroll</div>
   </section>
 
   <div class="marquee" aria-hidden="true">
@@ -893,39 +796,19 @@ document.getElementById('quoteForm').addEventListener('submit',function(ev){
 
 
 
-// scroll-driven nut: nut screws down the bolt as you scroll, reverses on scroll up
+// hero background parallax on scroll
 (function(){
-  var nut=document.getElementById('nutGroup'),spin=document.getElementById('nutSpin'),word=document.querySelector('.hero-word');
-  if(!nut||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var target=0,current=0;
-  function onScroll(){
-    var max=Math.min(innerHeight*0.95,760);
-    target=Math.max(0,Math.min(1,scrollY/max));
-  }
-  addEventListener('scroll',onScroll,{passive:true});onScroll();
-  (function loop(){
-    current+=(target-current)*0.09;
-    if(Math.abs(target-current)<0.0004)current=target;
-    var y=196+current*238;                 // travel down the shaft
-    var flip=Math.cos(current*Math.PI*7);  // nut turning around the bolt axis
-    var wobble=Math.sin(current*Math.PI*7)*3;
-    nut.setAttribute('transform','translate(0 '+y+')');
-    spin.setAttribute('transform','translate(200 24) rotate('+wobble+') scale('+flip+' 1) translate(-200 -24)');
-    if(word)word.style.transform='translateX('+(current*-70)+'px)';
-    requestAnimationFrame(loop);
-  })();
-})();
-
-// hero product 3D tilt (desktop pointer only)
-(function(){
-  var stage=document.getElementById('heroStage'),prod=document.getElementById('heroProduct'),sec=document.getElementById('heroSec');
-  if(!stage||!prod||!sec||matchMedia('(hover:none)').matches)return;
-  sec.addEventListener('mousemove',function(e){
-    var r=sec.getBoundingClientRect();
-    var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
-    prod.style.transform='rotateY('+(x*14)+'deg) rotateX('+(-y*10)+'deg)';
-  });
-  sec.addEventListener('mouseleave',function(){prod.style.transform=''});
+  var bg=document.getElementById('heroBg');
+  if(!bg||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var ticking=false;
+  addEventListener('scroll',function(){
+    if(ticking)return;ticking=true;
+    requestAnimationFrame(function(){
+      var y=Math.min(scrollY,900);
+      bg.style.transform='translateY('+(y*0.22)+'px) scale('+(1+y*0.00012)+')';
+      ticking=false;
+    });
+  },{passive:true});
 })();
 
 document.getElementById('year').textContent=new Date().getFullYear();
