@@ -62,27 +62,40 @@ header.scrolled{box-shadow:0 8px 30px rgba(11,42,91,.10)}
 .nav-phone{font-weight:700;color:var(--navy);font-size:15px;white-space:nowrap}
 .menu-btn{display:none;background:none;border:0;font-size:26px;color:var(--navy);cursor:pointer}
 
-/* hero — low text, high impact, product as-is */
-.hero{position:relative;min-height:calc(100vh - 118px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#050f24}
-.hero-bg{position:absolute;inset:-6% 0;background:url('img/creative-bg.jpg') center 38%/cover no-repeat;will-change:transform}
-.hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(5,15,36,.82) 0%,rgba(5,15,36,.45) 46%,rgba(5,15,36,.05) 78%),linear-gradient(0deg,rgba(5,15,36,.88) 0%,transparent 46%)}
-.hero-inner{position:relative;z-index:2;width:100%;padding:120px 0 64px}
+/* hero — auto-play exploded bolt, low text high impact */
+.hero{position:relative;color:#fff;overflow:hidden;background:radial-gradient(1050px 600px at 74% 36%,#1a3f7d 0%,#0a2149 48%,#050f24 100%)}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:54px 54px;mask-image:radial-gradient(820px 580px at 72% 45%,#000 25%,transparent 78%);-webkit-mask-image:radial-gradient(820px 580px at 72% 45%,#000 25%,transparent 78%)}
+.hero-glow{position:absolute;width:600px;height:600px;border-radius:50%;right:-40px;top:6%;background:radial-gradient(circle,rgba(164,19,140,.32),transparent 65%);filter:blur(12px);pointer-events:none}
+.hero-word{position:absolute;top:22px;left:0;right:0;text-align:center;font-family:'Archivo';font-weight:800;font-size:clamp(58px,10.5vw,152px);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.13);white-space:nowrap;pointer-events:none;user-select:none}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.02fr .98fr;gap:36px;align-items:center;padding:84px 0 72px}
 .hero .eyebrow{color:#f0b6e8}
-.hero h1{font-size:clamp(52px,8.2vw,118px);font-weight:800;line-height:.98;letter-spacing:-.01em;text-transform:uppercase;margin:16px 0 18px}
+.hero h1{font-size:clamp(48px,6.6vw,88px);font-weight:800;line-height:.99;text-transform:uppercase;margin:16px 0 18px}
 .hero h1 .hl{color:#ff5fd2}
-.hero p.lead{font-size:18px;color:#dbe7f7;max-width:46ch}
+.hero p.lead{font-size:17.5px;color:#dbe7f7;max-width:46ch}
 .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
 .hero .btn-line{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
 .hero .btn-line:hover{border-color:#fff;background:rgba(255,255,255,.1)}
-.hero-meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
-.hero-meta span{border:1px solid rgba(255,255,255,.32);background:rgba(5,15,36,.45);backdrop-filter:blur(6px);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600;letter-spacing:.04em}
-@keyframes heroUp{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
-.hero-inner>*{animation:heroUp .9s cubic-bezier(.22,.9,.28,1) both}
-.hero-inner>*:nth-child(2){animation-delay:.1s}
-.hero-inner>*:nth-child(3){animation-delay:.22s}
-.hero-inner>*:nth-child(4){animation-delay:.34s}
-.hero-inner>*:nth-child(5){animation-delay:.46s}
-@media(prefers-reduced-motion:reduce){.hero-inner>*{animation:none}}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:32px}
+.hero-meta span{border:1px solid rgba(255,255,255,.3);background:rgba(5,15,36,.45);border-radius:999px;padding:8px 15px;font-size:12.5px;font-weight:600;letter-spacing:.04em}
+@keyframes heroUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.hero-copy>*{animation:heroUp .9s cubic-bezier(.22,.9,.28,1) both}
+.hero-copy>*:nth-child(2){animation-delay:.1s}
+.hero-copy>*:nth-child(3){animation-delay:.22s}
+.hero-copy>*:nth-child(4){animation-delay:.34s}
+.hero-copy>*:nth-child(5){animation-delay:.46s}
+.bolt-scene{position:relative;perspective:1200px}
+.bolt-wrap{width:min(390px,80vw);margin:0 auto;will-change:transform;transform-style:preserve-3d}
+.bolt-svg{width:100%;height:auto;display:block;filter:drop-shadow(0 36px 46px rgba(0,0,0,.55))}
+.ring{position:absolute;left:50%;bottom:1%;width:330px;height:330px;transform:translateX(-50%) rotateX(72deg);border:1.5px dashed rgba(255,95,210,.4);border-radius:50%;pointer-events:none}
+.part-label{position:absolute;z-index:3;opacity:0;white-space:nowrap;will-change:opacity,transform}
+.part-label b{display:block;font-family:'Archivo';font-size:15.5px}
+.part-label span{font-size:12px;color:#a9c0e2}
+.part-label.pl-head{right:0;top:13%}
+.part-label.pl-nut{right:0;top:45%}
+.part-label.pl-washer{left:0;top:59%}
+.hero-stage-label{position:absolute;left:0;right:0;bottom:-8px;text-align:center;font-family:'Archivo';font-weight:800;font-size:19px;text-transform:uppercase;letter-spacing:.04em}
+.hero-stage-label em{font-style:normal;color:#ff5fd2}
+@media(prefers-reduced-motion:reduce){.hero-copy>*{animation:none}}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
 /* marquee */
 .marquee{background:var(--navy);color:#fff;overflow:hidden;padding:15px 0}
@@ -270,16 +283,19 @@ footer a:hover{color:#fff}
   .nav-links a{padding:15px 2px;border-bottom:1px solid var(--soft);font-size:16px;font-weight:600;color:var(--navy)}
   .nav-links a:last-child{border-bottom:0}
   .about-grid,.faq-grid,.contact-grid{grid-template-columns:1fr;gap:36px}
-  .hero{min-height:calc(100svh - 104px)}
-  .hero-bg{background-position:center 30%}
-  .hero:before{background:linear-gradient(0deg,rgba(5,15,36,.92) 0%,rgba(5,15,36,.35) 52%,rgba(5,15,36,.12) 100%)}
-  .hero-inner{padding:90px 0 44px}
-  .hero h1{font-size:54px;margin:12px 0 14px}
+  .hero-grid{grid-template-columns:1fr;gap:8px;padding:56px 0 54px}
+  .hero-word{font-size:17vw;top:12px}
+  .hero h1{font-size:52px;margin:12px 0 14px}
   .hero p.lead{font-size:16px}
   .hero-ctas{margin-top:24px;gap:10px}
   .hero-ctas .btn{flex:1 1 100%;justify-content:center;padding:15px 20px;font-size:15.5px}
-  .hero-meta{gap:8px;margin-top:24px}
+  .hero-meta{gap:8px;margin-top:22px}
   .hero-meta span{font-size:12px;padding:7px 13px}
+  .bolt-wrap{width:min(300px,76vw)}
+  .ring{width:250px;height:250px}
+  .part-label b{font-size:13.5px}
+  .part-label span{font-size:11px}
+  .hero-stage-label{font-size:16px;bottom:-4px}
   .marquee{padding:12px 0}
   .stats-grid{grid-template-columns:repeat(2,1fr);gap:0;padding:30px 0}
   .stat{padding:16px 8px}
@@ -384,17 +400,85 @@ footer a:hover{color:#fff}
 
   <!-- HERO -->
   <section class="hero" id="heroSec">
-    <div class="hero-bg" id="heroBg"></div>
-    <div class="wrap hero-inner">
-      <span class="eyebrow">Qualito Fasteners · Anti-Theft Specialists</span>
-      <h1>Impossible<br><span class="hl">To Steal.</span></h1>
-      <p class="lead">Stainless steel anti-theft nut-bolt sets for solar projects. Real manufacturer, Wadhwan GIDC.</p>
-      <div class="hero-ctas">
-        <a class="btn btn-wa" href="https://wa.me/919974415230?text=Hello%20Qualito%20Fasteners%2C%20I%20want%20a%20bulk%20quote%20for%20anti-theft%20fasteners." target="_blank" rel="noopener">💬 WhatsApp for Bulk Quote</a>
-        <a class="btn btn-line" href="#products">View Products ↓</a>
+    <div class="hero-glow" id="heroGlow"></div>
+    <div class="hero-word" aria-hidden="true">ANTI-THEFT</div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Qualito Fasteners · Anti-Theft Specialists</span>
+        <h1>Impossible<br><span class="hl">To Steal.</span></h1>
+        <p class="lead">Stainless steel anti-theft nut-bolt sets for solar projects. Real manufacturer, Wadhwan GIDC.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-wa" href="https://wa.me/919974415230?text=Hello%20Qualito%20Fasteners%2C%20I%20want%20a%20bulk%20quote%20for%20anti-theft%20fasteners." target="_blank" rel="noopener">💬 WhatsApp for Bulk Quote</a>
+          <a class="btn btn-line" href="#products">View Products ↓</a>
+        </div>
+        <div class="hero-meta">
+          <span>SS 202 · 304 · 316</span><span>M6 – M12</span><span>9,00,000+ Ready Stock</span><span>Same-Day Dispatch</span>
+        </div>
       </div>
-      <div class="hero-meta">
-        <span>SS 202 · 304 · 316</span><span>M6 – M12</span><span>9,00,000+ Ready Stock</span><span>Same-Day Dispatch</span>
+      <div class="bolt-scene" id="boltScene">
+        <div class="ring" id="heroRing"></div>
+        <div class="bolt-wrap" id="boltWrap">
+          <svg class="bolt-svg" viewBox="0 0 400 580" role="img" aria-label="Exploded view of anti-theft bolt">
+          <defs>
+            <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#5b6672"/><stop offset=".22" stop-color="#c9d2dc"/>
+              <stop offset=".45" stop-color="#f2f5f8"/><stop offset=".68" stop-color="#9aa7b4"/>
+              <stop offset="1" stop-color="#4c565f"/>
+            </linearGradient>
+            <linearGradient id="steelDark" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#454f59"/><stop offset=".3" stop-color="#aeb9c4"/>
+              <stop offset=".55" stop-color="#e6ecf1"/><stop offset="1" stop-color="#3c454e"/>
+            </linearGradient>
+            <pattern id="threads" width="64" height="15" patternUnits="userSpaceOnUse" patternTransform="rotate(-7)">
+              <rect width="64" height="15" fill="url(#steel)"/>
+              <rect y="10" width="64" height="5" fill="rgba(20,28,38,.55)"/>
+              <rect y="8.6" width="64" height="1.6" fill="rgba(255,255,255,.75)"/>
+            </pattern>
+            <radialGradient id="floorGlow" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="rgba(164,19,140,.45)"/><stop offset="1" stop-color="rgba(164,19,140,0)"/>
+            </radialGradient>
+            <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="rgba(255,255,255,0)"/>
+              <stop offset=".5" stop-color="rgba(255,255,255,.55)"/>
+              <stop offset="1" stop-color="rgba(255,255,255,0)"/>
+            </linearGradient>
+            <clipPath id="boltClip">
+              <path d="M104 148 C104 84 146 44 200 44 C254 44 296 84 296 148 L232 166 L232 522 L168 522 L168 166 Z"/>
+            </clipPath>
+          </defs>
+          <ellipse cx="200" cy="548" rx="165" ry="25" fill="url(#floorGlow)"/>
+          <g id="partShaft">
+            <rect x="168" y="150" width="64" height="372" rx="7" fill="url(#threads)"/>
+            <rect x="180" y="150" width="9" height="372" fill="rgba(255,255,255,.35)"/>
+          </g>
+          <g id="partWasher">
+            <ellipse cx="200" cy="318" rx="84" ry="16" fill="url(#steelDark)"/>
+            <ellipse cx="200" cy="314" rx="84" ry="16" fill="url(#steel)"/>
+            <ellipse cx="200" cy="314" rx="40" ry="8" fill="#39434d"/>
+          </g>
+          <g id="partNut">
+            <g id="nutSpin">
+              <polygon points="128,246 160,220 240,220 272,246 272,282 240,308 160,308 128,282" fill="url(#steel)" stroke="rgba(20,28,38,.5)" stroke-width="2"/>
+              <polygon points="160,220 240,220 272,246 128,246" fill="rgba(255,255,255,.28)"/>
+              <ellipse cx="200" cy="264" rx="37" ry="21" fill="#2c353e"/>
+              <ellipse cx="200" cy="264" rx="37" ry="21" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2"/>
+            </g>
+          </g>
+          <g id="partHead">
+            <ellipse cx="200" cy="152" rx="86" ry="17" fill="url(#steelDark)"/>
+            <path d="M104 148 C104 84 146 44 200 44 C254 44 296 84 296 148 C296 158 252 166 200 166 C148 166 104 158 104 148 Z" fill="url(#steel)"/>
+            <ellipse cx="162" cy="86" rx="46" ry="24" fill="rgba(255,255,255,.5)" transform="rotate(-18 162 86)"/>
+            <path d="M104 148 C148 160 252 160 296 148" fill="none" stroke="rgba(30,40,52,.45)" stroke-width="3"/>
+          </g>
+          <g clip-path="url(#boltClip)">
+            <rect id="shineBar" x="-160" y="30" width="110" height="520" fill="url(#shine)" transform="skewX(-14)"/>
+          </g>
+        </svg>
+        </div>
+        <div class="part-label pl-head" id="labHead"><b>Mushroom Head</b><span>No grip for ordinary tools</span></div>
+        <div class="part-label pl-nut" id="labNut"><b>Shear Nut</b><span>Special tool required</span></div>
+        <div class="part-label pl-washer" id="labWasher"><b>Serrated Washer</b><span>Locks against loosening</span></div>
+        <div class="hero-stage-label" id="stageLabel">Impossible <em>To Steal.</em></div>
       </div>
     </div>
   </section>
@@ -796,19 +880,63 @@ document.getElementById('quoteForm').addEventListener('submit',function(ev){
 
 
 
-// hero background parallax on scroll
+// hero auto-play exploded bolt (loop, no scroll needed)
 (function(){
-  var bg=document.getElementById('heroBg');
-  if(!bg||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var ticking=false;
-  addEventListener('scroll',function(){
-    if(ticking)return;ticking=true;
-    requestAnimationFrame(function(){
-      var y=Math.min(scrollY,900);
-      bg.style.transform='translateY('+(y*0.22)+'px) scale('+(1+y*0.00012)+')';
-      ticking=false;
+  var $=function(id){return document.getElementById(id)};
+  var head=$('partHead'),nut=$('partNut'),spin=$('nutSpin'),washer=$('partWasher'),
+      shaft=$('partShaft'),wrap=$('boltWrap'),ring=$('heroRing'),glow=$('heroGlow'),
+      shine=$('shineBar'),threads=document.getElementById('threads'),
+      label=$('stageLabel'),labs=[$('labHead'),$('labNut'),$('labWasher')];
+  if(!head||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  function clamp(v){return Math.max(0,Math.min(1,v))}
+  function seg(p,a,b){return clamp((p-a)/(b-a))}
+  function easeInOut(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+  function easeOut(t){return 1-Math.pow(1-t,3)}
+  var stages=['Impossible <em>To Steal.</em>','Mushroom <em>Head</em>','Shear <em>Nut</em>','Full <em>Lock.</em>'];
+  var TL=7600,t0=performance.now(),current=0,lastT=t0,lastStage=-1,mx=0,my=0,tmx=0,tmy=0,visible=true;
+  function timelineP(now){
+    var t=((now-t0)%TL)/TL;
+    if(t<0.10)return 0;
+    if(t<0.52)return seg(t,0.10,0.52)*0.78;
+    if(t<0.68)return 0.78;
+    if(t<0.94)return 0.78+seg(t,0.68,0.94)*0.22;
+    return 1;
+  }
+  if(matchMedia('(hover:hover)').matches){
+    addEventListener('mousemove',function(e){tmx=e.clientX/innerWidth-.5;tmy=e.clientY/innerHeight-.5},{passive:true});
+  }
+  new IntersectionObserver(function(es){visible=es[0].isIntersecting}).observe($('heroSec'));
+  function loop(now){
+    requestAnimationFrame(loop);
+    if(!visible){lastT=now;return}
+    var dt=Math.min(50,now-lastT);lastT=now;
+    var k=1-Math.pow(0.00004,dt/1000);
+    current+=(timelineP(now)-current)*k;
+    var p=current,t=now/1000;
+    mx+=(tmx-mx)*0.05;my+=(tmy-my)*0.05;
+    var ex=easeInOut(seg(p,0.07,0.60))*(1-easeInOut(seg(p,0.84,1)));
+    var idle=Math.sin(t*1.4)*5*(1-ex*0.6);
+    var hflip=0.82+0.18*Math.cos(ex*Math.PI*4);
+    head.setAttribute('transform','translate(0 '+(-126*ex+idle*0.4)+') translate(200 110) rotate('+(-4*ex)+') scale('+hflip+' 1) translate(-200 -110)');
+    nut.setAttribute('transform','translate(0 '+(62*ex)+')');
+    spin.setAttribute('transform','translate(200 264) scale('+Math.cos(ex*Math.PI*6)+' 1) translate(-200 -264)');
+    washer.setAttribute('transform','translate(0 '+(136*ex)+') rotate('+(Math.sin(ex*Math.PI*3)*5)+' 200 314)');
+    shaft.setAttribute('transform','translate(0 '+(36*ex)+')');
+    threads.setAttribute('patternTransform','rotate(-7) translate(0 '+(ex*46)+')');
+    shine.setAttribute('x',-180+seg(p,0.05,0.9)*760);
+    wrap.style.transform='translateY('+idle+'px) rotateY('+(mx*16+ex*10)+'deg) rotateX('+(-my*8)+'deg) scale('+(1+ex*0.045)+')';
+    ring.style.transform='translateX(-50%) rotateX(72deg) rotate('+(p*220)+'deg)';
+    ring.style.opacity=0.25+ex*0.75;
+    glow.style.opacity=0.75+ex*0.5;
+    labs.forEach(function(l,i){
+      var lo=easeOut(seg(ex,0.45+i*0.14,0.78+i*0.14));
+      l.style.opacity=lo;
+      l.style.transform='translateY('+(14-14*lo)+'px)';
     });
-  },{passive:true});
+    var s=p<0.22?0:p<0.45?1:p<0.68?2:3;
+    if(s!==lastStage){lastStage=s;label.innerHTML=stages[s]}
+  }
+  requestAnimationFrame(loop);
 })();
 
 document.getElementById('year').textContent=new Date().getFullYear();
