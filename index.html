@@ -24,7 +24,7 @@ a{color:inherit;text-decoration:none}
 h1,h2,h3,.brand{font-family:'Archivo',sans-serif;line-height:1.15;letter-spacing:-.01em}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--purple)}
 .eyebrow:before{content:"";width:26px;height:2px;background:var(--magenta)}
-.sec{padding:88px 0}
+.sec{padding:68px 0}
 .sec-head{max-width:720px;margin-bottom:46px}
 .sec-head h2{font-size:clamp(28px,3.6vw,40px);font-weight:800;color:var(--navy);margin:12px 0 12px}
 .sec-head p{color:var(--muted);font-size:16.5px}
@@ -179,6 +179,12 @@ header.scrolled{box-shadow:0 8px 30px rgba(11,42,91,.10)}
 .why h3{font-size:17.5px;color:var(--navy);margin-bottom:7px}
 .why p{font-size:14px;color:var(--muted)}
 
+/* applications strip */
+.apps-strip{background:var(--navy-2);color:#fff;padding:34px 0}
+.apps-strip .wrap{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.apps-title{font-family:'Archivo';font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:#f0b6e8;white-space:nowrap}
+.apps-chips{display:flex;gap:10px;flex-wrap:wrap}
+.apps-chips span{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);border-radius:999px;padding:9px 17px;font-size:14px;font-weight:600}
 /* applications */
 .apps{background:var(--navy-2);color:#fff;position:relative;overflow:hidden}
 .apps:before{content:"";position:absolute;inset:0;background:url('img/hero-solar.jpg') center/cover;opacity:.16}
@@ -399,10 +405,8 @@ footer a:hover{color:#fff}
       <span class="logo-text"><b>QUAL<span>ITO</span></b><small>FASTENERS</small></span>
     </a>
     <nav class="nav-links" id="navLinks">
-      <a href="#about">About</a>
       <a href="#products">Products</a>
       <a href="#why">Why Qualito</a>
-      <a href="#applications">Applications</a>
       <a href="#gallery">Gallery</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -517,33 +521,6 @@ footer a:hover{color:#fff}
     </div>
   </section>
 
-  <!-- ABOUT -->
-  <section class="sec" id="about">
-    <div class="wrap about-grid">
-      <div class="about-media reveal">
-        <img class="main" src="img/product-macro.jpg" alt="Stainless steel anti-theft bolts, nuts and washers manufactured by Qualito Fasteners">
-        <div class="since"><b>2022</b><span>Since</span></div>
-      </div>
-      <div class="about-copy reveal d1">
-        <span class="eyebrow">About Qualito Fasteners</span>
-        <h2>"We Believe in Quality &amp; It's Our Priority"</h2>
-        <p>Founded in <b>2022 at Wadhwan, Surendranagar (Gujarat)</b>, Qualito Fasteners is a <b>manufacturer, supplier, stockist and exporter</b> of anti-theft fasteners. We are super-specialists in one thing — fasteners that cannot be opened with ordinary tools, so solar panels and structures stay where they belong.</p>
-        <p>From <b>OEM solar projects and government contracts</b> to <b>EPC installations, solar farms, ground-mounted plants and solar villages</b>, our nut-bolt sets secure installations across India — with huge ready stock and same-day dispatch facilities.</p>
-        <ul class="checks">
-          <li>Real manufacturer — no middleman pricing</li>
-          <li>Guaranteed product &amp; material quality</li>
-          <li>Huge ready stock, all year round</li>
-          <li>Customisation in length &amp; diameter</li>
-          <li>Competitive bulk pricing</li>
-          <li>Pan-India supply network</li>
-        </ul>
-        <div class="sign">
-          <div class="av">BK</div>
-          <div><b>Mr. Bhavin Keraliya</b><span>Founder, Qualito Fasteners</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- PRODUCTS -->
   <section class="sec products" id="products">
@@ -625,82 +602,29 @@ footer a:hover{color:#fff}
       <div class="sec-head reveal">
         <span class="eyebrow">Why Qualito</span>
         <h2>Why Major Solar Companies Choose Qualito First</h2>
-        <p>Our 8 key qualities that make us the perfect partner for solar OEMs, EPC contractors and project developers.</p>
+        <p>Four reasons solar OEMs, EPC contractors and project developers buy direct from our factory.</p>
       </div>
       <div class="why-grid">
         <div class="why reveal"><div class="num">01</div><h3>Real Manufacturer</h3><p>Own production at Wadhwan GIDC — you buy from the maker, not a trader.</p></div>
-        <div class="why reveal d1"><div class="num">02</div><h3>Competitive Pricing</h3><p>Factory-direct bulk pricing for project and OEM quantities.</p></div>
+        <div class="why reveal d1"><div class="num">02</div><h3>Competitive Pricing</h3><p>Factory-direct bulk pricing for project and OEM quantities — no middleman margin.</p></div>
         <div class="why reveal d2"><div class="num">03</div><h3>Huge Ready Stock</h3><p>9,00,000+ pieces in stock across the year — no waiting on production.</p></div>
-        <div class="why reveal d3"><div class="num">04</div><h3>Same-Day Dispatch</h3><p>Ready-stock orders dispatched the same day, pan-India delivery.</p></div>
-        <div class="why reveal"><div class="num">05</div><h3>Guaranteed Product Quality</h3><p>Consistent finish and fitment, batch after batch.</p></div>
-        <div class="why reveal d1"><div class="num">06</div><h3>Guaranteed Material Quality</h3><p>Genuine SS 202 / 304 / 316 grades as specified in your order.</p></div>
-        <div class="why reveal d2"><div class="num">07</div><h3>Genuine Business Relations</h3><p>Long-term partnerships built on straight dealing since 2022.</p></div>
-        <div class="why reveal d3"><div class="num">08</div><h3>Product Customisation</h3><p>Custom length, diameter and special designs as per your drawing.</p></div>
+        <div class="why reveal d3"><div class="num">04</div><h3>Same-Day Dispatch</h3><p>Ready-stock orders dispatched the same day, pan-India delivery to site or warehouse.</p></div>
       </div>
     </div>
   </section>
 
   <!-- APPLICATIONS -->
-  <section class="sec apps" id="applications">
+  <section class="apps-strip">
     <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow">Applications</span>
-        <h2>Where Qualito Fasteners Protect Your Assets</h2>
-        <p>Wherever theft is a risk and security is required, our anti-theft fasteners are already at work.</p>
-      </div>
-      <div class="app-grid">
-        <div class="app reveal"><div class="ic">🏭</div><h3>OEM Solar Projects</h3><p>Regular supply to solar structure and module OEMs with consistent quality and dispatch.</p></div>
-        <div class="app reveal d1"><div class="ic">🏛️</div><h3>Government Contracts</h3><p>Fasteners for government solar contracts and public infrastructure installations.</p></div>
-        <div class="app reveal d2"><div class="ic">🔆</div><h3>Solar EPC Projects</h3><p>Project-quantity supply for EPC contractors — ready stock keeps your site schedule safe.</p></div>
-        <div class="app reveal"><div class="ic">🌾</div><h3>Solar Farms &amp; Ground Mounted</h3><p>Anti-theft protection for large ground-mounted plants and solar farms.</p></div>
-        <div class="app reveal d1"><div class="ic">🏡</div><h3>Solar Villages</h3><p>Securing rooftop and village-level solar installations against panel theft.</p></div>
-        <div class="app reveal d2"><div class="ic">🚦</div><h3>Public Property &amp; Utilities</h3><p>Transformers, billboards, traffic sign boards and government transport equipment.</p></div>
+      <span class="apps-title">Trusted for</span>
+      <div class="apps-chips">
+        <span>🏭 OEM Solar Projects</span><span>🏛️ Government Contracts</span><span>🔆 Solar EPC</span>
+        <span>🌾 Solar Farms</span><span>🏡 Solar Villages</span><span>🚦 Public Property</span>
       </div>
     </div>
   </section>
 
-  <!-- SPEC TABLE -->
-  <section class="sec" id="specs">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow">Technical Range</span>
-        <h2>Sizes, Grades &amp; Availability</h2>
-        <p>Standard range below — customisation in length and diameter is available on bulk orders.</p>
-      </div>
-      <div class="spec-wrap reveal">
-        <table>
-          <thead><tr><th>Product</th><th>Sizes</th><th>Grades</th><th>Finish</th><th>Availability</th></tr></thead>
-          <tbody>
-            <tr><td data-label="Product"><b>Anti-Theft Nut-Bolt Set</b> (Mushroom Head)</td><td data-label="Sizes">M6×25 · M8×20 · M8×25 · M10×40</td><td data-label="Grades">SS 202 / 304 / 316</td><td data-label="Finish">Polished</td><td data-label="Availability">Ready Stock</td></tr>
-            <tr><td data-label="Product"><b>Anti-Theft Nut</b> (Shear / Break Nut)</td><td data-label="Sizes">M6 – M12</td><td data-label="Grades">SS 304</td><td data-label="Finish">Polished</td><td data-label="Availability">Ready Stock</td></tr>
-            <tr><td data-label="Product"><b>T-Bolt</b> (Special Design)</td><td data-label="Sizes">As per requirement</td><td data-label="Grades">SS 202 / 304</td><td data-label="Finish">Polished</td><td data-label="Availability">Made to Order</td></tr>
-            <tr><td data-label="Product"><b>GI Sol Grip Clamp</b></td><td data-label="Sizes">40×40</td><td data-label="Grades">GI / SS 304</td><td data-label="Finish">Galvanised</td><td data-label="Availability">Ready Stock</td></tr>
-            <tr><td data-label="Product"><b>Square Washer</b></td><td data-label="Sizes">M6 · M8</td><td data-label="Grades">SS 304</td><td data-label="Finish">Polished</td><td data-label="Availability">Ready Stock</td></tr>
-            <tr><td data-label="Product"><b>Star / Serrated Washer</b></td><td data-label="Sizes">M6 – M10</td><td data-label="Grades">SS 304</td><td data-label="Finish">Polished</td><td data-label="Availability">Ready Stock</td></tr>
-            <tr><td data-label="Product"><b>Pan Phillips Machine Screw</b></td><td data-label="Sizes">M8 Series</td><td data-label="Grades">SS 202 / 304</td><td data-label="Finish">Polished</td><td data-label="Availability">Made to Order</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="note">Bulk / project orders only. Share your size, grade and quantity on WhatsApp for the best factory-direct price.</p>
-    </div>
-  </section>
 
-  <!-- PROCESS -->
-  <section class="sec process">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow">How It Works</span>
-        <h2>From Enquiry to Dispatch — Simple &amp; Fast</h2>
-      </div>
-      <div class="steps">
-        <div class="step reveal"><h3>Send Enquiry</h3><p>WhatsApp your product, size, grade and quantity.</p></div>
-        <div class="step reveal d1"><h3>Get Factory Price</h3><p>Direct manufacturer quote — no middleman margin.</p></div>
-        <div class="step reveal d2"><h3>Confirm Order</h3><p>Approve the quote and confirm your dispatch schedule.</p></div>
-        <div class="step reveal d3"><h3>Same-Day Dispatch</h3><p>Ready-stock material dispatched the same day.</p></div>
-        <div class="step reveal"><h3>Pan-India Delivery</h3><p>Safe packing and delivery to your site or warehouse.</p></div>
-      </div>
-    </div>
-  </section>
 
   <!-- GALLERY -->
   <section class="sec" id="gallery">
@@ -714,31 +638,10 @@ footer a:hover{color:#fff}
         <figure class="gal reveal"><img src="img/creative-impossible-to-steal.jpg" alt="Impossible to steal - Qualito anti-theft nut bolt creative"><figcaption>Impossible To Steal — Anti-Theft Nut-Bolt Set</figcaption></figure>
         <figure class="gal reveal d1"><img src="img/hero-bolts.jpg" alt="Why Qualito is first choice for anti-theft nut bolts"><figcaption>1st Choice of Major Solar Companies</figcaption></figure>
         <figure class="gal reveal d2"><img src="img/set.jpg" alt="Nut bolt assembly sets ready stock"><figcaption>Nut-Bolt Assembly — Ready Stock</figcaption></figure>
-        <figure class="gal reveal"><img src="img/clamp.jpg" alt="GI sol grip clamp 40x40"><figcaption>GI Sol Grip Clamp 40×40</figcaption></figure>
-        <figure class="gal reveal d1"><img src="img/washer.jpg" alt="SS 304 square washer M6 M8"><figcaption>SS 304 Square Washer M6 &amp; M8</figcaption></figure>
-        <figure class="gal reveal d2"><img src="img/milestone.jpg" alt="Team Qualito Fasteners milestone"><figcaption>Team Qualito — Growing Together</figcaption></figure>
       </div>
     </div>
   </section>
 
-  <!-- FAQ -->
-  <section class="sec" id="faq" style="background:var(--soft)">
-    <div class="wrap faq-grid">
-      <div class="reveal">
-        <span class="eyebrow">FAQ</span>
-        <h2 style="font-size:clamp(28px,3.6vw,38px);font-weight:800;color:var(--navy);margin:12px 0 14px">Questions Buyers Ask Us</h2>
-        <p style="color:var(--muted)">Still unsure about size or grade for your structure? Message us on WhatsApp — we will suggest the right fastener for your project.</p>
-        <a class="btn btn-wa" style="margin-top:24px" href="https://wa.me/919974415230?text=Hello%20Qualito%20Fasteners%2C%20I%20have%20a%20question%20about%20anti-theft%20fasteners." target="_blank" rel="noopener">💬 Ask on WhatsApp</a>
-      </div>
-      <div class="reveal d1">
-        <details open><summary>What makes an anti-theft bolt different from a normal bolt?</summary><p>The mushroom (round) head gives no grip to spanners, pliers or screwdrivers, and the matching security nut needs a special tool. Once installed, the panel or structure cannot be opened with ordinary tools — that is what stops theft.</p></details>
-        <details><summary>Which grades and sizes do you manufacture?</summary><p>Stainless steel SS 202, SS 304 and SS 316. Standard anti-theft sets in M6×25, M8×20, M8×25 and M10×40; anti-theft nuts from M6 to M12. Custom length and diameter are available on bulk orders.</p></details>
-        <details><summary>Do you keep ready stock or manufacture after order?</summary><p>We maintain 9,00,000+ pieces in ready stock across the year, so standard sizes dispatch the same day. Custom sizes are manufactured to order.</p></details>
-        <details><summary>Who do you supply to?</summary><p>OEM solar projects, government solar contracts, EPC contractors, solar farms, ground-mounted plants and solar villages — plus transformers, sign boards and other public-property applications across India.</p></details>
-        <details><summary>How do I get the best price?</summary><p>Share your product, size, grade and quantity on WhatsApp at +91 99744 15230. As the real manufacturer, we quote factory-direct bulk pricing without any middleman.</p></details>
-      </div>
-    </div>
-  </section>
 
   <!-- CONTACT -->
   <section class="sec contact" id="contact">
@@ -808,11 +711,8 @@ footer a:hover{color:#fff}
       <div>
         <h4>Company</h4>
         <ul>
-          <li><a href="#about">About Us</a></li>
           <li><a href="#why">Why Qualito</a></li>
-          <li><a href="#applications">Applications</a></li>
           <li><a href="#gallery">Gallery</a></li>
-          <li><a href="#faq">FAQ</a></li>
         </ul>
       </div>
       <div>
