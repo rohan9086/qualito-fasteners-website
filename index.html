@@ -907,9 +907,10 @@ document.getElementById('quoteForm').addEventListener('submit',function(ev){
     current+=(target-current)*0.09;
     if(Math.abs(target-current)<0.0004)current=target;
     var y=196+current*238;                 // travel down the shaft
-    var rot=current*900;                   // nut turns as it travels
+    var flip=Math.cos(current*Math.PI*7);  // nut turning around the bolt axis
+    var wobble=Math.sin(current*Math.PI*7)*3;
     nut.setAttribute('transform','translate(0 '+y+')');
-    spin.setAttribute('transform','rotate('+rot+' 200 24)');
+    spin.setAttribute('transform','translate(200 24) rotate('+wobble+') scale('+flip+' 1) translate(-200 -24)');
     if(word)word.style.transform='translateX('+(current*-70)+'px)';
     requestAnimationFrame(loop);
   })();
