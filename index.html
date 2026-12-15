@@ -95,7 +95,25 @@ header.scrolled{box-shadow:0 8px 30px rgba(11,42,91,.10)}
 .part-label.pl-washer{left:0;top:59%}
 .hero-stage-label{position:absolute;left:0;right:0;bottom:-8px;text-align:center;font-family:'Archivo';font-weight:800;font-size:19px;text-transform:uppercase;letter-spacing:.04em}
 .hero-stage-label em{font-style:normal;color:#ff5fd2}
-@media(prefers-reduced-motion:reduce){.hero-copy>*{animation:none}}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(prefers-reduced-motion:reduce){.hero-copy>*{animation:none}}
+/* CSS-driven bolt animation: JS band ho tab bhi chalega */
+#partHead{animation:headMove 7.6s cubic-bezier(.45,0,.25,1) infinite}
+#partNut{animation:nutMove 7.6s cubic-bezier(.45,0,.25,1) infinite}
+#nutSpin{transform-origin:200px 264px;animation:nutSpinA 7.6s cubic-bezier(.45,0,.25,1) infinite}
+#partWasher{animation:washerMove 7.6s cubic-bezier(.45,0,.25,1) infinite}
+#partShaft{animation:shaftMove 7.6s cubic-bezier(.45,0,.25,1) infinite}
+@keyframes headMove{0%,8%{transform:translateY(0)}46%,72%{transform:translateY(-126px)}95%,100%{transform:translateY(0)}}
+@keyframes nutMove{0%,8%{transform:translateY(0)}46%,72%{transform:translateY(62px)}95%,100%{transform:translateY(0)}}
+@keyframes nutSpinA{0%,8%{transform:scaleX(1)}20%{transform:scaleX(-1)}32%{transform:scaleX(1)}46%,72%{transform:scaleX(-1)}84%{transform:scaleX(1)}95%,100%{transform:scaleX(1)}}
+@keyframes washerMove{0%,8%{transform:translateY(0)}46%,72%{transform:translateY(136px)}95%,100%{transform:translateY(0)}}
+@keyframes shaftMove{0%,8%{transform:translateY(0)}46%,72%{transform:translateY(36px)}95%,100%{transform:translateY(0)}}
+.part-label{animation:labelShow 7.6s ease infinite}
+#labNut{animation-delay:.25s}
+#labWasher{animation-delay:.5s}
+@keyframes labelShow{0%,26%{opacity:0;transform:translateY(14px)}40%,74%{opacity:1;transform:translateY(0)}86%,100%{opacity:0;transform:translateY(10px)}}
+.bolt-wrap{animation:boltFloat 3.8s ease-in-out infinite}
+@keyframes boltFloat{0%,100%{margin-top:0}50%{margin-top:-10px}}
+55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
 /* marquee */
 .marquee{background:var(--navy);color:#fff;overflow:hidden;padding:15px 0}
@@ -887,7 +905,7 @@ document.getElementById('quoteForm').addEventListener('submit',function(ev){
       shaft=$('partShaft'),wrap=$('boltWrap'),ring=$('heroRing'),glow=$('heroGlow'),
       shine=$('shineBar'),threads=document.getElementById('threads'),
       label=$('stageLabel'),labs=[$('labHead'),$('labNut'),$('labWasher')];
-  if(!head||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(!head)return;
   function clamp(v){return Math.max(0,Math.min(1,v))}
   function seg(p,a,b){return clamp((p-a)/(b-a))}
   function easeInOut(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
@@ -905,10 +923,8 @@ document.getElementById('quoteForm').addEventListener('submit',function(ev){
   if(matchMedia('(hover:hover)').matches){
     addEventListener('mousemove',function(e){tmx=e.clientX/innerWidth-.5;tmy=e.clientY/innerHeight-.5},{passive:true});
   }
-  new IntersectionObserver(function(es){visible=es[0].isIntersecting}).observe($('heroSec'));
   function loop(now){
     requestAnimationFrame(loop);
-    if(!visible){lastT=now;return}
     var dt=Math.min(50,now-lastT);lastT=now;
     var k=1-Math.pow(0.00004,dt/1000);
     current+=(timelineP(now)-current)*k;
@@ -916,23 +932,12 @@ document.getElementById('quoteForm').addEventListener('submit',function(ev){
     mx+=(tmx-mx)*0.05;my+=(tmy-my)*0.05;
     var ex=easeInOut(seg(p,0.07,0.60))*(1-easeInOut(seg(p,0.84,1)));
     var idle=Math.sin(t*1.4)*5*(1-ex*0.6);
-    var hflip=0.82+0.18*Math.cos(ex*Math.PI*4);
-    head.setAttribute('transform','translate(0 '+(-126*ex+idle*0.4)+') translate(200 110) rotate('+(-4*ex)+') scale('+hflip+' 1) translate(-200 -110)');
-    nut.setAttribute('transform','translate(0 '+(62*ex)+')');
-    spin.setAttribute('transform','translate(200 264) scale('+Math.cos(ex*Math.PI*6)+' 1) translate(-200 -264)');
-    washer.setAttribute('transform','translate(0 '+(136*ex)+') rotate('+(Math.sin(ex*Math.PI*3)*5)+' 200 314)');
-    shaft.setAttribute('transform','translate(0 '+(36*ex)+')');
     threads.setAttribute('patternTransform','rotate(-7) translate(0 '+(ex*46)+')');
     shine.setAttribute('x',-180+seg(p,0.05,0.9)*760);
-    wrap.style.transform='translateY('+idle+'px) rotateY('+(mx*16+ex*10)+'deg) rotateX('+(-my*8)+'deg) scale('+(1+ex*0.045)+')';
+    wrap.style.transform='rotateY('+(mx*16+ex*10)+'deg) rotateX('+(-my*8)+'deg) scale('+(1+ex*0.045)+')';
     ring.style.transform='translateX(-50%) rotateX(72deg) rotate('+(p*220)+'deg)';
     ring.style.opacity=0.25+ex*0.75;
     glow.style.opacity=0.75+ex*0.5;
-    labs.forEach(function(l,i){
-      var lo=easeOut(seg(ex,0.35+i*0.12,0.62+i*0.12));
-      l.style.opacity=lo;
-      l.style.transform='translateY('+(14-14*lo)+'px)';
-    });
     var s=p<0.22?0:p<0.45?1:p<0.68?2:3;
     if(s!==lastStage){lastStage=s;label.innerHTML=stages[s]}
   }
